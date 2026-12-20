@@ -4,9 +4,9 @@ A desktop assistant for your Mac. Type or say what you want, and Dive does it in
 
 ## Install
 
-1. Open `Youness-Dive-1.0.0-mac-arm64.dmg` and drag **Youness Dive** to Applications. It needs an Apple silicon Mac with macOS 14 or later.
-2. Open it. This build isn't signed with an Apple Developer ID, so macOS may refuse the first time if the file was downloaded. Open **System Settings → Privacy & Security** and choose **Open Anyway**.
-3. Setup asks for the microphone, then which AI to use, then for **Accessibility** (to click and type) and **Screen Recording** (to see). Dive explains each one first. Without Accessibility it can only answer questions about what's on the screen, mark things and open apps.
+This repository contains source code; no packaged release is currently published. To run from source on an Apple silicon Mac with macOS 14 or later, see [For developers](#for-developers).
+
+Setup asks for the microphone, then which AI to use, then for **Accessibility** (to click and type) and **Screen Recording** (to see). Dive explains each one first. Without Accessibility it can only answer questions about what's on the screen, mark things and open apps.
 
 ## Use
 
