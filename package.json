@@ -1,0 +1,201 @@
+{
+  "name": "youness-dive",
+  "productName": "Youness Dive",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A desktop assistant for macOS that works by voice and text",
+  "author": "Youness Dive contributors",
+  "main": "app/main.js",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "test": "node scripts/test.js",
+    "pack": "npm run servers && electron-builder --mac --dir --publish never",
+    "dist": "npm run servers && electron-builder --mac --publish never",
+    "servers": "node scripts/whisper.js && node scripts/llama.js && node scripts/helper.js",
+    "whisper": "node scripts/whisper.js",
+    "test:whisper": "node scripts/check-whisper.js",
+    "test:llama": "node scripts/check-llama.js",
+    "smoke": "node scripts/start.js scripts/smoke.js",
+    "check": "prettier --check app scripts test design/*.json package.json && node scripts/test.js",
+    "design": "node scripts/design.js",
+    "audit:deps": "node scripts/check-dependencies.js && npm audit --include=dev --include=optional --include=peer --audit-level=moderate && npm audit signatures",
+    "test:chatgpt": "node scripts/start.js scripts/check-chatgpt.js",
+    "test:gemini": "node scripts/check-gemini.js",
+    "test:local": "node scripts/start.js scripts/check-local.js",
+    "test:scroll": "node scripts/start.js scripts/check-scroll.js",
+    "verify:mac": "bash scripts/verify-mac.sh",
+    "licenses": "node scripts/licenses.js",
+    "icons": "node scripts/icons.js",
+    "dev": "node scripts/dev-app.js --start",
+    "dev:app": "node scripts/dev-app.js",
+    "helper": "node scripts/helper.js",
+    "live": "node scripts/live.js"
+  },
+  "build": {
+    "appId": "app.younessdive.desktop",
+    "files": [
+      "app/**",
+      "assets/**",
+      "!node_modules/@tesseract.js-data/eng/4.0.0/**"
+    ],
+    "npmRebuild": false,
+    "mac": {
+      "extraResources": [
+        {
+          "from": "vendor/whisper/mac-${arch}",
+          "to": "whisper",
+          "filter": [
+            "whisper-server",
+            "ggml-base-q5_1.bin",
+            "LICENSE"
+          ]
+        },
+        {
+          "from": "vendor/llama/mac-${arch}",
+          "to": "llama",
+          "filter": [
+            "llama-server",
+            "LICENSE"
+          ]
+        },
+        {
+          "from": "vendor/helper/mac-${arch}",
+          "to": "helper",
+          "filter": [
+            "dive-helper"
+          ]
+        }
+      ],
+      "target": [
+        "zip",
+        "dmg"
+      ],
+      "hardenedRuntime": true,
+      "entitlements": "packaging/entitlements.mac.plist",
+      "entitlementsInherit": "packaging/entitlements.mac.plist",
+      "signIgnore": [
+        "\\.(pak|bin|dat|car|asar|icns)$"
+      ],
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Dive listens while voice control is active.",
+        "NSSpeechRecognitionUsageDescription": "Dive turns what you say into text on this Mac."
+      },
+      "files": [
+        "app/**",
+        "assets/**",
+        "!node_modules/@tesseract.js-data/eng/4.0.0/**",
+        "!node_modules/@koromix/koffi-win32-*/**",
+        "!node_modules/@koromix/koffi-linux-*/**",
+        "!app/gnome-portal.py"
+      ],
+      "category": "public.app-category.productivity",
+      "identity": "-",
+      "minimumSystemVersion": "14.0"
+    },
+    "win": {
+      "extraResources": [
+        {
+          "from": "vendor/whisper/win-${arch}",
+          "to": "whisper",
+          "filter": [
+            "whisper-server.exe",
+            "whisper-server-compat.exe",
+            "ggml-base-q5_1.bin",
+            "LICENSE"
+          ]
+        },
+        {
+          "from": "vendor/llama/win-${arch}",
+          "to": "llama",
+          "filter": [
+            "llama-server.exe",
+            "LICENSE"
+          ]
+        }
+      ],
+      "signExts": [
+        ".node",
+        "dxcompiler.dll",
+        "ffmpeg.dll",
+        "_wer.dll",
+        "vk_swiftshader.dll",
+        "vulkan-1.dll"
+      ],
+      "target": [
+        "zip",
+        "nsis"
+      ],
+      "files": [
+        "app/**",
+        "assets/**",
+        "!node_modules/@tesseract.js-data/eng/4.0.0/**",
+        "!node_modules/@koromix/koffi-darwin-*/**",
+        "!node_modules/@koromix/koffi-linux-*/**"
+      ]
+    },
+    "icon": "assets/icon.png",
+    "afterPack": "./scripts/verify-package.js",
+    "linux": {
+      "asarUnpack": [
+        "app/gnome-portal.py"
+      ],
+      "target": [
+        "AppImage",
+        "tar.gz"
+      ],
+      "category": "Utility",
+      "executableName": "youness-dive",
+      "files": [
+        "app/**",
+        "assets/**",
+        "!node_modules/@tesseract.js-data/eng/4.0.0/**",
+        "!node_modules/koffi/**",
+        "!node_modules/@koromix/**"
+      ],
+      "extraResources": [
+        "assets/icon.png"
+      ]
+    },
+    "artifactName": "Youness-Dive-${version}-${os}-${arch}.${ext}",
+    "extraResources": [
+      {
+        "from": "licenses",
+        "to": "licenses"
+      }
+    ],
+    "compression": "normal",
+    "toolsets": {
+      "nsis": "1.2.1"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "packElevateHelper": false,
+      "artifactName": "Youness-Dive-${version}-win-${arch}-Setup.exe"
+    }
+  },
+  "devDependencies": {
+    "@electron/asar": "4.3.4",
+    "@resvg/resvg-js": "^2.6.2",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "marked": "18.4.1",
+    "prettier": "^3.10.3"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
+    "koffi": "^3.5.0",
+    "tesseract-wasm": "0.11.0",
+    "ws": "^8.23.2"
+  },
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "overrides": {
+    "@electron/asar": "$@electron/asar",
+    "tar": "8.1.8",
+    "minimatch@>=7": "11.0.13",
+    "semver@7": "7.8.6"
+  }
+}

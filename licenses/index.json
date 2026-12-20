@@ -1,0 +1,62 @@
+[
+  {
+    "id": "opensky",
+    "name": "Opensky 0.9.4",
+    "license": "MIT"
+  },
+  {
+    "id": "noca",
+    "name": "NVIDIA Open Computer Agent",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "electron",
+    "name": "Electron 45.7.0",
+    "license": "MIT"
+  },
+  {
+    "id": "chromium",
+    "name": "Chromium and its components",
+    "license": "BSD and others"
+  },
+  {
+    "id": "ws",
+    "name": "ws 8.23.2",
+    "license": "MIT"
+  },
+  {
+    "id": "koffi",
+    "name": "Koffi 3.5.0",
+    "license": "MIT"
+  },
+  {
+    "id": "tesseract-wasm",
+    "name": "tesseract-wasm 0.11.0",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "id": "tesseract",
+    "name": "Tesseract OCR and English data",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "whisper",
+    "name": "whisper.cpp 1.9.6 and ggml",
+    "license": "MIT"
+  },
+  {
+    "id": "whisper-model",
+    "name": "Whisper base model",
+    "license": "MIT"
+  },
+  {
+    "id": "llama",
+    "name": "llama.cpp",
+    "license": "MIT"
+  },
+  {
+    "id": "qwen",
+    "name": "Qwen3-VL 2B (optional download)",
+    "license": "Apache-2.0"
+  }
+]

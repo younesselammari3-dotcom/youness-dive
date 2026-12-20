@@ -1,0 +1,96 @@
+/* Generated from design/tokens.json by `npm run design`. Do not edit. */
+:root {
+  color-scheme: light dark;
+  --color-text: #f4fbfd;
+  --color-text-2: #cfe3ead9;
+  --color-text-3: #c3dae3b8;
+  --color-on-light: #062733;
+  --color-surface-top: #12303cf7;
+  --color-surface-bottom: #0a1d27fa;
+  --color-surface-solid: #10272f;
+  --color-well: #03131a99;
+  --color-line: #ffffff1f;
+  --color-fill: #ffffff1a;
+  --color-fill-hover: #ffffff2e;
+  --color-primary: #f4fbfd;
+  --color-accent: #1b68c9;
+  --color-sky: #28a0d8;
+  --color-ice: #5fdcec;
+  --color-indigo: #2356ce;
+  --color-ok: #4fe0b0;
+  --color-warn: #ffc861;
+  --color-stop: #ff8d85;
+  --color-shadow: #01090ea6;
+  --color-glow: #5fdcec80;
+  --color-outline: #ffffff80;
+  --color-off: #56676f;
+  --color-key-face: #d3e9ef;
+  --color-key-side: #7fa3af;
+  --color-daylight: #e9f7fa;
+  --color-on-light-2: #24505f;
+  --color-knob: #ffffff;
+  --color-ink: #062733;
+  --size-display: 36px;
+  --size-title: 26px;
+  --size-heading: 17px;
+  --size-lead: 16px;
+  --size-body: 15px;
+  --size-label: 14px;
+  --size-caption: 13px;
+  --size-system: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 40px;
+  --radius-window: 24px;
+  --radius-sheet: 22px;
+  --radius-card: 20px;
+  --radius-tile: 14px;
+  --radius-control: 10px;
+  --radius-small: 6px;
+  --radius-pill: 999px;
+  --motion-quick: 200ms;
+  --motion-move: 400ms;
+  --motion-arrive: 700ms;
+  --motion-climb: 1400ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-text: #0b2430;
+    --color-text-2: #24424fe6;
+    --color-text-3: #2d4b58d9;
+    --color-on-light: #ffffff;
+    --color-surface-top: #fbfdfef7;
+    --color-surface-bottom: #eef5f8fa;
+    --color-surface-solid: #f5fafb;
+    --color-well: #d5e4ea99;
+    --color-line: #0b24301f;
+    --color-fill: #0b243012;
+    --color-fill-hover: #0b243022;
+    --color-primary: #0c5f86;
+    --color-sky: #1c86c4;
+    --color-ice: #0a7288;
+    --color-ok: #0b7a57;
+    --color-warn: #875100;
+    --color-stop: #b3261e;
+    --color-shadow: #0b243040;
+    --color-glow: #28bad266;
+    --color-outline: #0b243080;
+    --color-off: #6d7f88;
+    --color-key-face: #0a4f70;
+    --color-key-side: #073a53;
+  }
+}
+.win {
+  --radius-window: 8px;
+  --radius-sheet: 12px;
+  --radius-card: 8px;
+  --radius-tile: 8px;
+  --radius-control: 6px;
+  --radius-small: 4px;
+  --radius-pill: 8px;
+}

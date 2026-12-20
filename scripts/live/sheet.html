@@ -1,0 +1,158 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Test spreadsheet</title>
+<style>
+  body {
+    margin: 0;
+    font: 13px system-ui;
+    background: #fff;
+    color: #222;
+    user-select: none;
+  }
+  .row {
+    display: flex;
+    height: 30px;
+  }
+  .row > * {
+    box-sizing: border-box;
+    position: relative;
+    border: 1px solid #ccc;
+    border-width: 0 1px 1px 0;
+    padding: 6px 8px;
+    overflow: hidden;
+  }
+  .head > * {
+    background: #eee;
+    overflow: visible;
+  }
+  .edge {
+    position: absolute;
+    top: 0;
+    right: -5px;
+    width: 10px;
+    height: 100%;
+    cursor: col-resize;
+    z-index: 1;
+  }
+  [aria-selected="true"] {
+    outline: 2px solid #0b63ce;
+    outline-offset: -2px;
+  }
+</style>
+<div id="grid" role="grid" aria-label="Test spreadsheet" tabindex="0"></div>
+<script>
+  // A small spreadsheet: columns with edges to drag, cells to type in, formulas.
+  const widths = { A: 120, B: 120, C: 120 };
+  const cells = { A1: "2", B1: "3", C1: "=A1+B1", A2: "Milk", B2: "4" };
+  const names = Object.keys(widths);
+  const log = [];
+  let at = "A1",
+    typing = null;
+  const value = (id) =>
+    /^=/.test(cells[id] ?? "")
+      ? String(
+          cells[id]
+            .slice(1)
+            .split("+")
+            .reduce((sum, part) => sum + Number(value(part) || 0), 0),
+        )
+      : (cells[id] ?? "");
+  const grid = document.getElementById("grid");
+  function draw() {
+    const row = (kind, parts) => {
+      const line = document.createElement("div");
+      line.className = kind;
+      line.setAttribute("role", "row");
+      line.append(...parts);
+      return line;
+    };
+    const box = (role, name, text) => {
+      const cell = document.createElement("div");
+      cell.setAttribute("role", role);
+      cell.style.width = widths[name] + "px";
+      cell.textContent = text;
+      return cell;
+    };
+    grid.replaceChildren(
+      row(
+        "row head",
+        names.map((name) => {
+          const head = box("columnheader", name, name);
+          const edge = document.createElement("div");
+          edge.className = "edge";
+          edge.dataset.column = name;
+          head.append(edge);
+          return head;
+        }),
+      ),
+      ...[1, 2, 3, 4].map((n) =>
+        row(
+          "row",
+          names.map((name) => {
+            const id = name + n;
+            const cell = box(
+              "gridcell",
+              name,
+              typing != null && id === at ? typing : value(id),
+            );
+            cell.dataset.cell = id;
+            cell.setAttribute("aria-selected", id === at);
+            return cell;
+          }),
+        ),
+      ),
+    );
+  }
+  let pull = null;
+  addEventListener("pointerdown", (e) => {
+    const { column, cell } = e.target.dataset;
+    log.push(["down", column ?? cell ?? ""]);
+    if (column) pull = { column, from: e.clientX, width: widths[column] };
+    if (cell) at = cell;
+    grid.focus();
+    if (cell) draw();
+  });
+  addEventListener("pointermove", (e) => {
+    if (!pull) return;
+    widths[pull.column] = Math.max(30, pull.width + e.clientX - pull.from);
+    draw();
+  });
+  addEventListener("pointerup", () => {
+    log.push(["up", pull?.column ?? ""]);
+    pull = null;
+  });
+  grid.onkeydown = (e) => {
+    log.push(["key", e.key]);
+    const column = names.indexOf(at[0]),
+      line = Number(at.slice(1));
+    const go = (c, l) =>
+      (at =
+        names[Math.max(0, Math.min(names.length - 1, c))] +
+        Math.max(1, Math.min(4, l)));
+    if (e.metaKey || e.ctrlKey) return;
+    if (e.key.startsWith("Arrow") || e.key === "Enter" || e.key === "Tab") {
+      if (typing != null) cells[at] = typing;
+      typing = null;
+      const by = {
+        ArrowLeft: [-1, 0],
+        ArrowRight: [1, 0],
+        ArrowUp: [0, -1],
+        ArrowDown: [0, 1],
+        Enter: [0, 1],
+        Tab: [1, 0],
+      }[e.key];
+      go(column + by[0], line + by[1]);
+    } else if (e.key === "Escape") typing = null;
+    else if (e.key.length === 1) typing = (typing ?? "") + e.key;
+    else return;
+    e.preventDefault();
+    draw();
+  };
+  const state = () => ({ at, widths, cells, sum: value("C1"), pull, log });
+  const spot = (what) => {
+    const box = document.querySelector(what).getBoundingClientRect();
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  };
+  draw();
+  grid.focus();
+</script>
